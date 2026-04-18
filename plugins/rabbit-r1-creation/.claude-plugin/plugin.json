@@ -1,0 +1,5 @@
+{
+  "name": "rabbit-r1-creation",
+  "version": "1.0.0",
+  "description": "Build, scaffold, debug, and iterate on Rabbit R1 creations — static web apps that run inside the R1 device's 240x282px WebView"
+}

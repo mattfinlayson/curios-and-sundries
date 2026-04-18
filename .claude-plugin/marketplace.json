@@ -1,0 +1,20 @@
+{
+  "name": "matt-plugins",
+  "owner": {
+    "name": "Matthew Finlayson",
+    "email": "mattfinlayson@gmail.com"
+  },
+  "metadata": {
+    "description": "Personal Claude Code plugins — subagents and skills for reuse across projects",
+    "pluginRoot": "./plugins"
+  },
+  "plugins": [
+    {
+      "name": "rabbit-r1-creation",
+      "source": "./plugins/rabbit-r1-creation",
+      "description": "Build, scaffold, debug, and iterate on Rabbit R1 creations — static web apps that run inside the R1 device's 240x282px WebView",
+      "version": "1.0.0",
+      "category": "development"
+    }
+  ]
+}
