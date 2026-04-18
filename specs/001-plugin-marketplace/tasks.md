@@ -16,11 +16,11 @@
 
 **Purpose**: Create all files required for the Claude Code plugin marketplace.
 
-- [ ] T001 Create `.claude-plugin/` directory at repo root
-- [ ] T002 Create `plugins/rabbit-r1-creation/.claude-plugin/` and `plugins/rabbit-r1-creation/agents/` directories
-- [ ] T003 [P] Create `.claude-plugin/marketplace.json` with `matt-plugins` catalog entry for `rabbit-r1-creation` (see data-model.md for exact schema)
-- [ ] T004 [P] Create `plugins/rabbit-r1-creation/.claude-plugin/plugin.json` with name `rabbit-r1-creation`, version `1.0.0`, and description (see data-model.md)
-- [ ] T005 Copy `~/.claude/agents/rabbit-r1-creation.md` → `plugins/rabbit-r1-creation/agents/rabbit-r1-creation.md`
+- [x] T001 Create `.claude-plugin/` directory at repo root
+- [x] T002 Create `plugins/rabbit-r1-creation/.claude-plugin/` and `plugins/rabbit-r1-creation/agents/` directories
+- [x] T003 [P] Create `.claude-plugin/marketplace.json` with `matt-plugins` catalog entry for `rabbit-r1-creation` (see data-model.md for exact schema)
+- [x] T004 [P] Create `plugins/rabbit-r1-creation/.claude-plugin/plugin.json` with name `rabbit-r1-creation`, version `1.0.0`, and description (see data-model.md)
+- [x] T005 Copy `~/.claude/agents/rabbit-r1-creation.md` → `plugins/rabbit-r1-creation/agents/rabbit-r1-creation.md`
 
 **Checkpoint**: All 3 required files exist (`marketplace.json`, `plugin.json`, `rabbit-r1-creation.md` in `agents/`)
 
@@ -32,8 +32,8 @@
 
 **⚠️ CRITICAL**: No install testing or GitHub push can happen until validation passes.
 
-- [ ] T006 Run `claude plugin validate .` from repo root and confirm zero errors
-- [ ] T007 Fix any validation errors reported (malformed JSON, missing required fields, invalid paths)
+- [x] T006 Run `claude plugin validate .` from repo root and confirm zero errors
+- [x] T007 Fix any validation errors reported (malformed JSON, missing required fields, invalid paths)
 
 **Checkpoint**: `claude plugin validate .` exits with no errors — plugin structure is valid.
 
@@ -45,10 +45,10 @@
 
 **Independent Test**: Add marketplace from local path, install plugin, verify agent appears in Claude Code — all without pushing to GitHub.
 
-- [ ] T008 [US1] Add marketplace locally in Claude Code: `/plugin marketplace add ./` (run from repo root)
-- [ ] T009 [US1] Install plugin from local marketplace: `/plugin install rabbit-r1-creation@matt-plugins`
-- [ ] T010 [US1] Verify `rabbit-r1-creation` agent is available in Claude Code (check agents list or trigger a relevant prompt)
-- [ ] T011 [US1] Remove local marketplace test entry: `/plugin marketplace remove matt-plugins`
+- [x] T008 [US1] Add marketplace locally in Claude Code: `/plugin marketplace add ./` (run from repo root)
+- [x] T009 [US1] Install plugin from local marketplace: `/plugin install rabbit-r1-creation@matt-plugins`
+- [x] T010 [US1] Verify `rabbit-r1-creation` agent is available in Claude Code (check agents list or trigger a relevant prompt)
+- [x] T011 [US1] Remove local marketplace test entry: `/plugin marketplace remove matt-plugins`
 
 **Checkpoint**: User Story 1 complete — plugin installs from a local marketplace path and agent is immediately usable.
 
@@ -60,11 +60,11 @@
 
 **Independent Test**: Add the marketplace using the GitHub shorthand and install the plugin on a fresh machine or project.
 
-- [ ] T012 [US2] Commit current state: `git add .claude-plugin/ plugins/ && git commit -m "feat: add rabbit-r1-creation plugin to personal marketplace"`
-- [ ] T013 [US2] Create public GitHub repo and push: `gh repo create mattfinlayson/curios-and-sundries --public --source=. --push`
-- [ ] T014 [US2] Add marketplace from GitHub: `/plugin marketplace add mattfinlayson/curios-and-sundries`
-- [ ] T015 [US2] Install plugin from GitHub-hosted marketplace: `/plugin install rabbit-r1-creation@matt-plugins`
-- [ ] T016 [US2] Verify agent is available; remove test marketplace entry: `/plugin marketplace remove matt-plugins`
+- [x] T012 [US2] Commit current state: `git add .claude-plugin/ plugins/ && git commit -m "feat: add rabbit-r1-creation plugin to personal marketplace"`
+- [x] T013 [US2] Create public GitHub repo and push: `gh repo create mattfinlayson/curios-and-sundries --public --source=. --push`
+- [x] T014 [US2] Add marketplace from GitHub: `/plugin marketplace add mattfinlayson/curios-and-sundries`
+- [x] T015 [US2] Install plugin from GitHub-hosted marketplace: `/plugin install rabbit-r1-creation@matt-plugins`
+- [x] T016 [US2] Verify agent is available; remove test marketplace entry: `/plugin marketplace remove matt-plugins`
 
 **Checkpoint**: User Story 2 complete — marketplace is live on GitHub and installable via `owner/repo` shorthand.
 
@@ -76,8 +76,8 @@
 
 **Independent Test**: Open a new project directory in Claude Code — `rabbit-r1-creation` agent is available without running `marketplace add` or `plugin install`.
 
-- [ ] T017 [US3] Edit `~/.claude/settings.json` to add `extraKnownMarketplaces` entry for `matt-plugins` pointing to `mattfinlayson/curios-and-sundries` (merge carefully with existing content — see data-model.md for exact JSON shape)
-- [ ] T018 [US3] Edit `~/.claude/settings.json` to add `enabledPlugins` entry `"rabbit-r1-creation@matt-plugins": true`
+- [x] T017 [US3] Edit `~/.claude/settings.json` to add `extraKnownMarketplaces` entry for `matt-plugins` pointing to `mattfinlayson/curios-and-subdries` (merge carefully with existing content — see data-model.md for exact JSON shape)
+- [x] T018 [US3] Edit `~/.claude/settings.json` to add `enabledPlugins` entry `"rabbit-r1-creation@matt-plugins": true`
 - [ ] T019 [US3] Open a brand-new project directory in Claude Code and confirm `rabbit-r1-creation` agent is listed without any manual install step
 
 **Checkpoint**: User Story 3 complete — marketplace and plugin are globally configured; zero setup required in new projects.
@@ -91,7 +91,7 @@
 **Independent Test**: Uninstall `rabbit-r1-creation` and verify the agent is no longer listed; re-install to restore.
 
 - [ ] T020 [US4] Temporarily set `"rabbit-r1-creation@matt-plugins": false` in `enabledPlugins` to disable auto-install
-- [ ] T021 [US4] Run `/plugin uninstall rabbit-r1-creation@matt-plugins` and confirm agent is no longer available in Claude Code
+- [ ] T021 [US4] Run `claude plugin uninstall rabbit-r1-creation@matt-plugins` and confirm agent is no longer available in Claude Code
 - [ ] T022 [US4] Restore `"rabbit-r1-creation@matt-plugins": true` in `enabledPlugins` and confirm agent reappears
 
 **Checkpoint**: User Story 4 complete — install/uninstall lifecycle works correctly.
@@ -100,10 +100,10 @@
 
 ## Phase 7: Polish & Cross-Cutting Concerns
 
-- [ ] T023 [P] Add a `README.md` at `plugins/rabbit-r1-creation/README.md` describing what the agent does and when to use it
-- [ ] T024 [P] Add a top-level `README.md` at repo root documenting the marketplace structure and how to add new plugins in future
-- [ ] T025 Commit and push all remaining changes: `git add -A && git commit -m "docs: add README files for marketplace and plugin"`
-- [ ] T026 Run `claude plugin validate .` one final time to confirm everything is still valid after documentation additions
+- [x] T023 [P] Add a `README.md` at `plugins/rabbit-r1-creation/README.md` describing what the agent does and when to use it
+- [x] T024 [P] Add a top-level `README.md` at repo root documenting the marketplace structure and how to add new plugins in future
+- [x] T025 Commit and push all remaining changes: `git add -A && git commit -m "docs: add README files for marketplace and plugin"`
+- [x] T026 Run `claude plugin validate .` one final time to confirm everything is still valid after documentation additions
 
 ---
 
